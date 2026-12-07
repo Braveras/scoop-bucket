@@ -1,13 +1,13 @@
 {
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Hide your physical gamepad and emulate a single Xbox 360 / DualShock 4 controller (needs HidHide and ViGEmBus; the app's setup wizard can install them).",
     "homepage": "https://github.com/Braveras/cloakpad",
     "license": "MIT OR Apache-2.0",
     "notes": "Cloakpad needs HidHide and ViGEmBus. On first launch the setup wizard offers \"Install for me\" (the only network connection the app makes).",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Braveras/cloakpad/releases/download/v0.1.0/Cloakpad-portable-x64-0.1.0.zip",
-            "hash": "a92433632eeaf6a31ac54f04f8834fac8d9a2c1ee305ebbbff18c66a53765dab"
+            "url": "https://github.com/Braveras/cloakpad/releases/download/v0.1.1/Cloakpad-portable-x64-0.1.1.zip",
+            "hash": "bf4c792cd30efbf78f137080f9b30a1c90c672d939085beddd4456f484d108d1"
         }
     },
     "bin": "cloakpad-cli.exe",
@@ -17,7 +17,11 @@
             "Cloakpad"
         ]
     ],
-    "checkver": "github",
+    "checkver": {
+        "url": "https://api.github.com/repos/Braveras/cloakpad/releases",
+        "jsonpath": "$[0].tag_name",
+        "regex": "v([\\d.]+)"
+    },
     "autoupdate": {
         "architecture": {
             "64bit": {
